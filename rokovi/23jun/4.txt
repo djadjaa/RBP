@@ -1,0 +1,27 @@
+ Izdvojiti podatke o ispitnim rokovima u poslednjoj školskoj godini
+(najvećoj godini) i polaganjima u tim ispitnim rokovima.
+Izdvojiti naziv i školsku godinu roka, naziv predmeta i ocenu koja je dobijena.
+
+algebra:
+prvo dobiti maksimalnu godinu
+onda je spojiti sa originalnom relacijom
+pa tek onda dalje spajati
+
+define alias i1 for ispit
+define alias i2 for ispit
+
+(((ispit)[skgodina]
+minus
+((i1 times i2) where i1.skgodina < i2.skgodina)[i1.skgodina])
+join ispit join predmet )[naziv,skgodina,oznakaroka,ocena]
+
+racun:
+
+range of p is predmet
+range of i1 is ispit
+range of i2 is ispit
+
+p.naziv, i1.skgodina, i1.oznakaroka, i1.ocena
+
+where i1.idpredmeta = p.idpredmeta
+and not exists i2 (i2.skgodina > i1.skgodina)

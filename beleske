@@ -1,0 +1,52 @@
+select - odaberi kolonu
+from - iz koje tabele
+where - uslov koji treba kolona da ispuni
+
+spajanje:
+-unutrasnje - vraća samo one redove gde postoji odgovarajuća vrednost u obe tabele; u rezultat uključuje samo redove gde postoji poklapanje po zadatom kriterijumu (npr. gde su vrednosti u spojenim kolonama jednake); koristi se kada su potrebni samo podaci koji se poklapaju u obe tabele.
+-spoljasnje - omogućava da se zadrže svi redovi iz jedne ili obe tabele, čak i ako nema odgovarajućih podataka u drugoj tabeli
+    levo - zadržava sve redove iz leve tabele, a redove iz desne tabele uključuje samo ako postoji poklapanje; ako nema odgovarajućih redova u desnoj tabeli, vrednosti iz te tabele će biti NULL
+    desno - analogno kao za levo
+    full outer -  kombinuje levo i desno spajanje tako da zadrži sve redove iz obe tabele; ako nema poklapanja u jednoj od tabela, podaci iz te tabele će biti NULL.
+
+kada radimo spoljasnje spajanje, jako je bitno da kada zelimo sacuvati odredjene redove da dodamo uslov kod spajanja pod on a ne pod where, jer kada bismo dodali uslov u where spoljasnje spajanje ne bi donelo verodostojniji rezultat
+
+podupiti su upiti koji se koriste za izdvajanje podataka koji ce se potom koristiti kao uslovi u glavnom upitu; postoje
+-jednostruki - vraca jedan rezultat preko = ( ili > < )
+-visestruki - vraca vise vrednosti a glavni upit koristi te vrednosti za dalje filtiranje preko in any/some ili all:
+    in - koristi se kada uslov moze da ispuni bilo koji red
+    any/some - ako bar jedna vrednost u sklopu ispunjava uslov, uslov sa ANY će biti zadovoljen
+    all - koristi se kada uslov treba da ispuni svaki red; uslov sa ALL će biti zadovoljen samo ako se poređena vrednost odnosi prema svim vrednostima u rezultatu podupita.
+-korelativni - koristimo ga ukoliko podupit zavisi od reda u glavnom upitu i izvrsavaju se za svaki red glavnog upita pojedinacno - preko exists
+
+odgovara na pitanje da li ***postoji*** bilo kakav red koji ispunjava uslov u podupitu
+
+napomena: some = any !!! oni su ekvivalentni i svejedno je sta cemo staviti
+
+dakle:
+IN	Proverava da li vrednost postoji u skupu vrednosti
+ALL	Proverava da li vrednost zadovoljava uslov za sve vrednosti u skupu
+ANY	Proverava da li vrednost zadovoljava uslov za bar jednu vrednost u skupu
+
+kako su in i exists slicni:
+IN	Proverava vrednosti u skupu	| Kada podupit vraća mali broj vrednosti
+EXISTS	Proverava samo prisustvo reda | Kada je bitno samo postojanje podataka
+
+Koristite IN kada želite da proverite poklapanje sa skupom specifičnih vrednosti.
+Koristite EXISTS kada je potrebno samo proveriti postojanje podataka, posebno kod većih tabela ili složenih upita.
+
+!!! SVAKI <=> NE POSTOJI NEKI KOJI NIJE !!!
+
+skupovni operatori - kombinovanje rezultata iz vise razlicitih upita u jedan rezultat
+- union - kombinuje 2 upita i vraca samo jedinstvene redove; bez dupliranja
+- union all - -||- s tim da postoji mogucnost dupliranja
+- intersect - vraca samo one redove koji su zajednicki za oba upita
+- intersect all - -||- sa duplikatima
+- except/minus - vraca redove koji se nalaze u prvom ali ne i u drugom upitu, primenjujemo ga kada zelimo da pronadjemo razliku izmedju dva skupa
+- except all - -||- sa duplikatima
+
+dakle: Skupovni operatori olakšavaju manipulaciju i kombinaciju podataka iz različitih upita:
+
+    UNION i UNION ALL služe za spajanje rezultata.
+    INTERSECT za pronalaženje zajedničkih podataka.
+    EXCEPT ili MINUS za identifikaciju razlike između skupova.

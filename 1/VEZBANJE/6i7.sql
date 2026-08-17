@@ -1,0 +1,5 @@
+select INDEKS AS STUDENT, INDEKS/10000 AS GODINA_UPISA, IME
+from DA.DOSIJE
+where INDEKS/10000 not between 2013 and 2016 AND
+    IME LIKE /*'%a_'*/  'M_r%a'
+order by GODINA_UPISA

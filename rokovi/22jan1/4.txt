@@ -1,0 +1,27 @@
+predmete koje je polozio iz cacka ali nije nijedan iz beograda
+
+algebra:
+
+((ispit where ocena > 5)
+join (dosije where mestorodjenja = Cacak)
+join predmet)[naziv]
+minus
+((ispit where ocena > 5)
+join (dosije where mestorodjenja = Beograd)
+join predmet)[naziv]
+
+racun:
+
+range od p is predmet
+range of i is ispit
+range od d is dosije
+
+p.naziv
+where exists i (i.idpredmeta = p.idpredmeta
+                and i.ocena>5
+                and exists d (d.indeks = i.indeks
+                            and d.mestorodjenja = Cacak))
+and not exists i (i.idpredmeta = p.idpredmeta
+                and i.ocena>5
+                and exists d (d.indeks = i.indeks
+                            and d.mestorodjenja = Beograd))

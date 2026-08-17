@@ -1,0 +1,1 @@
+values (current_time, current_date, current_timezone, current_schema, current_user)

@@ -1,0 +1,1 @@
+values dayofweek('3.11.2019'), dayname ('3.11.2019','sr_cirilc_sr') --pseudokod

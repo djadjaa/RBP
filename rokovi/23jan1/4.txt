@@ -1,0 +1,26 @@
+relaciona algebra:
+
+((dosije where mestorodjenja='Jagodina')[ime,prezime,datupisa,indeks]
+join
+((ispit where ocena>5)[indeks,idpredmeta]
+divideby
+(ispit where indeks = 20000001 and ocena>5)[idpredmeta])
+join
+(ispit where ocena=10)[indeks])[ime,prezime,datupisa,indeks]
+
+relacioni racun:
+
+range of d is dosije
+range of i is ispit
+range of p is predmet
+range of i1 is ispit
+d.ime, d.prezime, d.datupisa, d.indeks
+where d.mestorodjenja = 'Jagodina'
+and exists i(i.indeks = d.indeks and
+            i.ocena = 10)
+and forall p(if exists i1 (i1.indeks = 20000001
+                        and i1.ocena > 5)
+
+            then exists i1 (i1.indeks = d.indeks
+                            and i1.ocena>5)
+            )

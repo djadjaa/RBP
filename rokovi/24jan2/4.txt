@@ -1,0 +1,16 @@
+algebra:
+
+(predmet where espb=6)[oznaka,naziv]
+union
+(predmet join ispit where ocena > 5 and oznakaroka = 'Februar 2015')[oznaka,naziv]
+
+racun:
+
+range of p is predmet
+range of i is ispit
+
+p.oznaka, p.naziv
+where p.espb = 6
+or exists i(i.idpredmeta = p.idpredmeta
+            and i.ocena>5
+            and i.oznakaroka = 'Februar 2015')

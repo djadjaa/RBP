@@ -1,0 +1,41 @@
+algebra:
+
+(((ispit where ocena > 5)[idpredmeta,indeks] <- svi ispiti
+divideby
+(dosije where datupisa = '06.07.2014.')[indeks] <- ali odvajamo sve one koji su se tad upisali
+
+union
+((ispit where ocena > 5) join (dosije where mestorodjenja = 'Beograd'))[idpredmeta])
+
+join predmet)[naziv]
+
+racun:
+
+range of p is predmet
+range of i is ispit
+range of d is dosije
+range of d1 is dosije
+
+p.naziv
+
+where (forall d( not(d.datupisa = '06.07.2014.')
+                or exists i(i.idpredmeta = p.id
+                            and i.indeks = d.indeks)))
+or (exists d (exists i(d.mestorodjenja = 'Beograd'
+                       and i.indeks = d.indeks
+                       and i.idpredmeta = p.idpredmeta
+                       and i.ocena)
+                       )
+                )
+
+ako a onda b -> nije p ili q
+jer ako ne ispunjava p onda gledamo q
+ako ispunjava p mora da ispuni q
+
+->∀ x ( not A(x) or B(x) )
+svi koji zadovoljavaju A moraju da zadovolje B
+
+predmet se prikazuje ako ne postoji nijedan student upisan tad i tad koji nije polagao
+taj predmet
+<=>
+svi koji su se upisali tog datuma morali su da poloze taj ispit

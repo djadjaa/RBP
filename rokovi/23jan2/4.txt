@@ -1,0 +1,22 @@
+Izdvojiti studente za koje važi da imaju bar jednog kolegu koji
+se isto zove ili da su položili "Programiranje 1" sa ocenom ne manjom od 8.
+Izdvojiti ime, prezime, indeks i mesto rođenja studenata.
+
+algebra:
+define alias d1 for dosije
+define alias d2 for dosije
+
+(d1 times d2
+where d1.ime = d2.ime
+and d1.indeks <> d2.indeks)[d1.ime, d1.prezime, d1.indeks,d1.mestorodjenja]
+union
+(dosije join predmet join ispit where naziv = 'Programiranje 1' and ocena >=8)[ime, prezime, indeks,mestorodjenja]
+
+racun:
+range of p is predmet
+range of d is dosije
+range of d1 is dosije
+range of i is ispit
+d.ime, d.prezime,d.indeks,d.mestorodjenja
+where (exists d (not(d.indeks = d1.indeks) and d1.ime = d.ime)) <-postoji kolega sa istim imenom ali razlicit
+or (exists i exists p(i.ocena >= 8 and p.naziv = 'Programiranje 1')) <- ili postoji ispit koji je polozen i to P1

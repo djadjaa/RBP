@@ -1,0 +1,14 @@
+algebra:
+define alias student1 for dosije
+define alias student2 for dosije
+
+((student1 times student2) where student1.mestorodjenja = student2.mestorodjenja
+                            and student1.indeks = 20230023)[student2.ime, student2.prezime]
+
+racun:
+range of dx1 is dosije
+range of dx2 is dosije
+
+dx2.ime, dx2.prezime
+where dx1.mestorodjenja = dx2.mestorodjenja
+and dx1.indeks = 20230023
